@@ -790,8 +790,7 @@ struct BtorWorker
 		if (cell->is_mem_cell())
 		{
 			Mem *mem = mem_cells[cell];
-
-			int abits = ceil_log2(mem->size);
+			int abits = mem->size > 1 ? ceil_log2(mem->size) : 1;
 
 			bool asyncwr = false;
 			bool syncwr = false;
@@ -1386,7 +1385,7 @@ struct BtorWorker
 
 				btorf_push(stringf("next %s", log_id(mem->memid)));
 
-				int abits = ceil_log2(mem->size);
+				int abits = mem->size > 1 ? ceil_log2(mem->size) : 1;
 
 				int data_sid = get_bv_sid(mem->width);
 				int bool_sid = get_bv_sid(1);
