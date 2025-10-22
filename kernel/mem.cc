@@ -439,7 +439,7 @@ void Mem::coalesce_inits() {
 }
 
 Const Mem::get_init_data() const {
-	Const init_data(State::Sx, width * size);
+	Const init_data(State::Sx, (unsigned int) (width * size));
 	for (auto &init : inits) {
 		if (init.removed)
 			continue;

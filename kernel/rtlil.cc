@@ -221,7 +221,7 @@ RTLIL::Const::Const(const std::string &str)
 	tag = backing_tag::string;
 }
 
-RTLIL::Const::Const(long long val, int width)
+RTLIL::Const::Const(long long val, size_t width)
 {
 	flags = RTLIL::CONST_FLAG_NONE;
 	new ((void*)&bits_) bitvectype();
@@ -234,7 +234,7 @@ RTLIL::Const::Const(long long val, int width)
 	}
 }
 
-RTLIL::Const::Const(RTLIL::State bit, int width)
+RTLIL::Const::Const(RTLIL::State bit, size_t width)
 {
 	flags = RTLIL::CONST_FLAG_NONE;
 	new ((void*)&bits_) bitvectype();

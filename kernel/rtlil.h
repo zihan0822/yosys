@@ -741,8 +741,8 @@ private:
 public:
 	Const() : flags(RTLIL::CONST_FLAG_NONE), tag(backing_tag::bits), bits_(std::vector<RTLIL::State>()) {}
 	Const(const std::string &str);
-	Const(long long val, int width = 32);
-	Const(RTLIL::State bit, int width = 1);
+	Const(long long val, size_t width = 32);
+	Const(RTLIL::State bit, size_t width = 1);
 	Const(const std::vector<RTLIL::State> &bits) : flags(RTLIL::CONST_FLAG_NONE), tag(backing_tag::bits), bits_(bits) {}
 	Const(const std::vector<bool> &bits);
 	Const(const RTLIL::Const &other);
